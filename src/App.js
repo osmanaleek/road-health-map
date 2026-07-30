@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import Splashscreen from "./components/splashscreen";
+import Dashboard from "./pages/dashboard";
+import Login from "./pages/login";
+import Analytics from "./pages/analytics";
+import ProfilePage from "./pages/profile";
+import Feedbackdisp from "./pages/feeds";
+import TodoList from "./pages/taskmanager";
+import SettingsPage from "./pages/setting";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Router>
+        <Routes>
+          <Route path="/" element={<Splashscreen/>} exact />
+          <Route path="/login" element={<Login/>} exact />
+          <Route path="/dashboard" element={<Dashboard/>} exact/>
+          <Route path="/analytic" element={<Analytics/>} exact/>
+          <Route path="/profile" element={<ProfilePage/>} exact/>
+          <Route path="/feedb" element={<Feedbackdisp/>} exact/>
+          <Route path="/todo" element={<TodoList/>} exact/>
+          <Route path="/home" element={<Dashboard/>} exact/>
+          <Route path="/settings" element={<SettingsPage/>} exact/>
+        </Routes>
+      </Router>
     </div>
-  );
+  )
 }
 
 export default App;
